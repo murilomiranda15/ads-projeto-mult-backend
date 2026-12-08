@@ -1,5 +1,6 @@
 package br.com.senaisp.bauru.prjCtrlFinanceiro.repositories;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -12,4 +13,10 @@ import br.com.senaisp.bauru.prjCtrlFinanceiro.models.Lancamento;
 public interface LancamentoRepository extends JpaRepository<Lancamento, Long> {
     List<Lancamento> findByUsuarioId(Long usuarioId);
     Optional<Lancamento> findByIdAndUsuarioId(Long id, Long usuarioId);
+    List<Lancamento>
+    findByUsuarioIdAndDataLancamentoBetween(
+        Long usuarioId,
+        LocalDate inicio,
+        LocalDate fim
+    );
 }
